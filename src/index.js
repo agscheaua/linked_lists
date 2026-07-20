@@ -1,7 +1,9 @@
 class LinkedList {
   constructor() {
     this.head = undefined;
-    this.tailOfTheList;
+    this.headOfTheList = undefined;
+    this.tailOfTheList = undefined;
+    this.listSize = 0;
   };
 
   append(value) {
@@ -9,7 +11,9 @@ class LinkedList {
     if (tempListNode === undefined) {
       this.head = new Node(value);
 
+      this.headOfTheList = this.head.value;
       this.tailOfTheList = this.head.value;
+      this.listSize += 1;
     } else {
       while(tempListNode.next !== null) {
         tempListNode = tempListNode.next;
@@ -17,12 +21,112 @@ class LinkedList {
       tempListNode.next = new Node(value);
 
       this.tailOfTheList = tempListNode.next.value;
+      this.listSize += 1;
     };
   };
 
-  prepend(value, next) {
-    
-  }
+  prepend(value) {
+    let tempListNode = this.head;
+    if (tempListNode === undefined) {
+      this.head = new Node(value);
+
+      this.headOfTheList = this.head.value;
+      this.tailOfTheList = this.head.value;
+      this.listSize += 1;
+    } else {
+      let currentFirstNode = tempListNode;
+      const newFirstNode = new Node(value, currentFirstNode);
+      this.head = newFirstNode;
+
+      this.headOfTheList = this.head.value;
+      this.listSize += 1;
+    };
+  };
+
+  size() {
+    return this.listSize;
+  };
+
+  head() {
+    return this.headOfTheList;
+  };
+
+  tail () {
+    return this.tailOfTheList;
+  };
+
+  at(index) {
+    if (index >= this.listSize || index < 0) {
+      return undefined;
+    } else {
+      let tempListNode = this.head;
+      for (let i = 0; i < index; i++) {
+        tempListNode = tempListNode.next;
+      };
+      return tempListNode.value;
+    };
+  };
+
+  pop() {
+    let tempListNode = this.head;
+    if (this.headOfTheList === undefined) {
+      return undefined;
+    } else {
+      let currentFirstNode = tempListNode;
+      let futureFirstNode = tempListNode.next;
+      this.head = futureFirstNode;
+      this.listSize -= 1;
+      this.headOfTheList = this.head.value
+      return currentFirstNode.value;
+    };
+  };
+
+  contains(value) {
+    let tempListNode = this.head;
+    for (let i = 0; i < this.listSize; i++) {
+      if (tempListNode.value === value) {
+        return true;
+      };
+      tempListNode = tempListNode.next;
+    };
+    return false;
+  };
+
+  findIndex(value) {
+    let tempListNode = this.head;
+    for (let i = 0; i < this.listSize; i++) {
+      if (tempListNode.value === value) {
+        return i;
+      };
+      tempListNode = tempListNode.next;
+    };
+    return -1;
+  };
+
+  toString() {
+    let tempListNode = this.head;
+    let valuesOfTheList = [];
+    if (tempListNode === undefined) {
+      return "";
+    } else {
+      for (let i = 0; i < this.listSize; i++) {
+        valuesOfTheList.push(tempListNode.value);
+        tempListNode = tempListNode.next;
+      };
+      return valuesOfTheList;
+    };
+  };
+
+  insertAt(index, ...values) {
+    if (index >= this.listSize || index < 0) {
+      throw new RangeError("The index is out of range");
+    } else {
+      const newValuesToBeInserted = [...values];
+      
+    }
+
+  };
+
 };
 
 class Node {
@@ -38,10 +142,12 @@ myLinkedList.append("alex");
 myLinkedList.append("george");
 myLinkedList.append("scheaua");
 myLinkedList.append("sam");
-
-console.log(myLinkedList.tailOfTheList);
+myLinkedList.prepend("erik");
+console.log(myLinkedList.at(5));
+console.log(myLinkedList.pop());
+console.log(myLinkedList.contains("erik"));
+console.log(myLinkedList.findIndex("alex"));
+console.log(myLinkedList.toString());
 
 console.log(myLinkedList);
-
-
 
