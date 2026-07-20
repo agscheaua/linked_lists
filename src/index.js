@@ -120,11 +120,28 @@ class LinkedList {
   insertAt(index, ...values) {
     if (index >= this.listSize || index < 0) {
       throw new RangeError("The index is out of range");
-    } else {
-      const newValuesToBeInserted = [...values];
-      
-    }
+    };  
 
+    const newValuesToBeInserted = [...values];
+    if (index === 0) {
+      for (let i = newValuesToBeInserted.length - 1; i >= 0; i--) {
+        this.prepend(newValuesToBeInserted[i]);
+      };
+      return;
+    };
+
+    if (index === this.listSize - 1) {
+      for (let i = 0; i < newValuesToBeInserted.length; i++) {
+        this.append(newValuesToBeInserted[i]);
+      };
+      return;
+    }; 
+
+    let nodesOfListTillIndex = this.head;
+    for (let i = 1; i < index; i++) {
+      nodesOfListTillIndex = nodesOfListTillIndex.next;
+    };
+    console.log(nodesOfListTillIndex);
   };
 
 };
@@ -148,6 +165,10 @@ console.log(myLinkedList.pop());
 console.log(myLinkedList.contains("erik"));
 console.log(myLinkedList.findIndex("alex"));
 console.log(myLinkedList.toString());
+myLinkedList.insertAt(0, "alex2", "alex3");
+myLinkedList.insertAt(5, "eishenhower", "rosenberg");
+myLinkedList.insertAt(3, "2");
+
 
 console.log(myLinkedList);
 
