@@ -11,8 +11,8 @@ class LinkedList {
     if (tempListNode === undefined) {
       this.head = new Node(value);
 
-      this.headOfTheList = this.head.value;
-      this.tailOfTheList = this.head.value;
+      this.headOfTheList = this.head;
+      this.tailOfTheList = this.head;
       this.listSize += 1;
     } else {
       while(tempListNode.next !== null) {
@@ -20,7 +20,7 @@ class LinkedList {
       }; 
       tempListNode.next = new Node(value);
 
-      this.tailOfTheList = tempListNode.next.value;
+      this.tailOfTheList = tempListNode.next;
       this.listSize += 1;
     };
   };
@@ -30,15 +30,15 @@ class LinkedList {
     if (tempListNode === undefined) {
       this.head = new Node(value);
 
-      this.headOfTheList = this.head.value;
-      this.tailOfTheList = this.head.value;
+      this.headOfTheList = this.head;
+      this.tailOfTheList = this.head;
       this.listSize += 1;
     } else {
       let currentFirstNode = tempListNode;
       const newFirstNode = new Node(value, currentFirstNode);
       this.head = newFirstNode;
 
-      this.headOfTheList = this.head.value;
+      this.headOfTheList = this.head;
       this.listSize += 1;
     };
   };
@@ -48,11 +48,11 @@ class LinkedList {
   };
 
   head() {
-    return this.headOfTheList;
+    return this.headOfTheList.value;
   };
 
   tail () {
-    return this.tailOfTheList;
+    return this.tailOfTheList.value;
   };
 
   at(index) {
@@ -76,7 +76,7 @@ class LinkedList {
       let futureFirstNode = tempListNode.next;
       this.head = futureFirstNode;
       this.listSize -= 1;
-      this.headOfTheList = this.head.value
+      this.headOfTheList = this.head
       return currentFirstNode.value;
     };
   };
@@ -119,7 +119,7 @@ class LinkedList {
 
   insertAt(index, ...values) {
     if (index >= this.listSize || index < 0) {
-      throw new RangeError("The index is out of range");
+      throw new RangeError("The index is out of range.");
     };  
 
     const newValuesToBeInserted = [...values];
@@ -137,12 +137,49 @@ class LinkedList {
       return;
     }; 
 
-    let nodesOfListTillIndex = this.head;
+    let nodeOfListTillIndex = this.head;
     for (let i = 1; i < index; i++) {
-      nodesOfListTillIndex = nodesOfListTillIndex.next;
+      nodeOfListTillIndex = nodeOfListTillIndex.next;
     };
-    console.log(nodesOfListTillIndex);
+    const nextNodeAfterIndex = nodeOfListTillIndex.next;
+
+    let firstPartOfNewList = nodeOfListTillIndex;
+    let lastPartOfNewList = nextNodeAfterIndex;
+
+    for (let i = 0; i < newValuesToBeInserted.length; i++) {
+      firstPartOfNewList.next = new Node (newValuesToBeInserted[i]);
+      firstPartOfNewList = firstPartOfNewList.next;
+      this.listSize += 1;
+    };
+    firstPartOfNewList.next = lastPartOfNewList;
+    console.log(nodeOfListTillIndex);
   };
+
+  removeAt(index) {
+    if (index >= this.listSize || index < 0) {
+      throw new RangeError("The index is out of range.");
+    };
+
+    if (index === 0) {
+      const currentFirstNode = this.head;
+      const futureFirstNode = this.head.next;
+      this.head = futureFirstNode;
+      console.log(this.head);
+      this.headOfTheList = this.head;
+      this.listSize -= 1;
+    };
+
+    if (index === this.listSize - 1) {
+      let tempListNode = this.head;
+      for (let i = 0; i < this.listSize.length; i++) {
+        tempListNode = tempListNode.next
+        if (i === this.listSize.length - 2) {
+          console.log(tempListNode);
+        };
+      };
+    }
+
+  }
 
 };
 
@@ -165,9 +202,10 @@ console.log(myLinkedList.pop());
 console.log(myLinkedList.contains("erik"));
 console.log(myLinkedList.findIndex("alex"));
 console.log(myLinkedList.toString());
-myLinkedList.insertAt(0, "alex2", "alex3");
+myLinkedList.insertAt(0, "alex100", "alex3");
 myLinkedList.insertAt(5, "eishenhower", "rosenberg");
-myLinkedList.insertAt(3, "2");
+myLinkedList.insertAt(3, "newInsertedNode", "iLike");
+myLinkedList.removeAt(9);
 
 
 console.log(myLinkedList);
