@@ -145,22 +145,21 @@ class LinkedList {
       return;
     }; 
 
-    let nodeOfListTillIndex = this.head;
-    for (let i = 1; i < index; i++) {
-      nodeOfListTillIndex = nodeOfListTillIndex.next;
-    };
-    const nextNodeAfterIndex = nodeOfListTillIndex.next;
+    if (index >= 0 && index < this.listSize - 1) {
+      let nodeOfListTillIndex = this.head;
+      for (let i = 1; i < index; i++) {
+        nodeOfListTillIndex = nodeOfListTillIndex.next;
+      };
+      const nextNodeAfterIndex = nodeOfListTillIndex.next;
+      let firstPartOfNewList = nodeOfListTillIndex;
 
-    let firstPartOfNewList = nodeOfListTillIndex;
-    let lastPartOfNewList = nextNodeAfterIndex;
-
-    for (let i = 0; i < newValuesToBeInserted.length; i++) {
-      firstPartOfNewList.next = new Node (newValuesToBeInserted[i]);
-      firstPartOfNewList = firstPartOfNewList.next;
-      this.listSize += 1;
+      for (let i = 0; i < newValuesToBeInserted.length; i++) {
+        firstPartOfNewList.next = new Node (newValuesToBeInserted[i]);
+        firstPartOfNewList = firstPartOfNewList.next;
+        this.listSize += 1;
+        };
+      firstPartOfNewList.next = nextNodeAfterIndex;
     };
-    firstPartOfNewList.next = lastPartOfNewList;
-    console.log(nodeOfListTillIndex);
   };
 
   removeAt(index) {
@@ -199,22 +198,5 @@ class LinkedList {
 };
 
 const myLinkedList = new LinkedList();
-
-myLinkedList.append("alex");
-myLinkedList.append("george");
-myLinkedList.append("scheaua");
-myLinkedList.append("sam");
-myLinkedList.prepend("erik");
-console.log(myLinkedList.at(5));
-console.log(myLinkedList.pop());
-console.log(myLinkedList.contains("erik"));
-console.log(myLinkedList.findIndex("alex"));
-console.log(myLinkedList.toString());
-myLinkedList.insertAt(0, "alex1", "alex2");
-myLinkedList.insertAt(5, "eishenhower", "rosenberg");
-myLinkedList.insertAt(3, "middleInsert", "middleInsert2");
-myLinkedList.removeAt(9);
-myLinkedList.removeAt(3);
-
 
 console.log(myLinkedList);
