@@ -1,3 +1,10 @@
+class Node {
+  constructor(value = null, next = null) {
+    this.value = value;
+    this.next = next; 
+  };
+};
+
 class LinkedList {
   constructor() {
     this.head = undefined;
@@ -123,6 +130,7 @@ class LinkedList {
     };  
 
     const newValuesToBeInserted = [...values];
+
     if (index === 0) {
       for (let i = newValuesToBeInserted.length - 1; i >= 0; i--) {
         this.prepend(newValuesToBeInserted[i]);
@@ -161,33 +169,33 @@ class LinkedList {
     };
 
     if (index === 0) {
-      const currentFirstNode = this.head;
       const futureFirstNode = this.head.next;
       this.head = futureFirstNode;
-      console.log(this.head);
       this.headOfTheList = this.head;
       this.listSize -= 1;
     };
 
     if (index === this.listSize - 1) {
       let tempListNode = this.head;
-      for (let i = 0; i < this.listSize.length; i++) {
-        tempListNode = tempListNode.next
-        if (i === this.listSize.length - 2) {
-          console.log(tempListNode);
-        };
+      while (tempListNode.next.next !== null) {
+        tempListNode = tempListNode.next;
       };
-    }
+      tempListNode.next = null;
+      this.tailOfTheList = tempListNode.value;
+      this.listSize -= 1;
+    };
 
-  }
-
-};
-
-class Node {
-  constructor(value = null, next = null) {
-    this.value = value;
-    this.next = next; 
+    if (index >= 0 && index < this.listSize - 1) {
+      let nodeBeforeTheDeletedOne = this.head;
+      for (let i = 1; i < index; i++) {
+        nodeBeforeTheDeletedOne = nodeBeforeTheDeletedOne.next;
+      };
+      let nodeAfterTheDeletedOne = nodeBeforeTheDeletedOne.next.next;
+      nodeBeforeTheDeletedOne.next = nodeAfterTheDeletedOne;
+      this.listSize -= 1;
+    };  
   };
+
 };
 
 const myLinkedList = new LinkedList();
@@ -202,11 +210,11 @@ console.log(myLinkedList.pop());
 console.log(myLinkedList.contains("erik"));
 console.log(myLinkedList.findIndex("alex"));
 console.log(myLinkedList.toString());
-myLinkedList.insertAt(0, "alex100", "alex3");
+myLinkedList.insertAt(0, "alex1", "alex2");
 myLinkedList.insertAt(5, "eishenhower", "rosenberg");
-myLinkedList.insertAt(3, "newInsertedNode", "iLike");
+myLinkedList.insertAt(3, "middleInsert", "middleInsert2");
 myLinkedList.removeAt(9);
+myLinkedList.removeAt(3);
 
 
 console.log(myLinkedList);
-
